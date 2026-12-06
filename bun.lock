@@ -24,7 +24,7 @@
         "tailwindcss": "^4.2.2",
       },
       "devDependencies": {
-        "@ai-hero/sandcastle": "0.14.0",
+        "@ai-hero/sandcastle": "0.19.0",
         "@tanstack/eslint-config": "^0.3.2",
         "@testing-library/dom": "^10.4.1",
         "@testing-library/react": "^16.3.0",
@@ -47,7 +47,7 @@
   "packages": {
     "@acemir/cssom": ["@acemir/cssom@0.9.33", "", {}, "sha512-52IMmrBsIsDZLp/KFM+KmaMLJ8GTj113K+iFGFCoOjstZSZbsAxMJE8KYtwao7bz1LsEG810ts1m5wvkVEqPlg=="],
 
-    "@ai-hero/sandcastle": ["@ai-hero/sandcastle@0.14.0", "", { "dependencies": { "@clack/prompts": "^1.1.0" }, "peerDependencies": { "@daytona/sdk": ">=0.164.0 <1.0.0", "@fly/sprites": ">=0.2.4 <1.0.0", "@vercel/sandbox": ">=1.0.0", "e2b": ">=2.62.0 <3.0.0", "modal": ">=0.11.0 <1.0.0" }, "optionalPeers": ["@daytona/sdk", "@fly/sprites", "@vercel/sandbox", "e2b", "modal"], "bin": { "sandcastle": "dist/main.js" } }, "sha512-s9B/23nPWL6y2sZkVxksqTge0MqGWr2HtjneGDf/V1npReiqDRlUJUvQ4+7K0oWORLqgHU5wLK0pfukg+UqTqQ=="],
+    "@ai-hero/sandcastle": ["@ai-hero/sandcastle@0.19.0", "", { "dependencies": { "@clack/prompts": "^1.1.0", "@standard-schema/spec": "^1.1.0" }, "peerDependencies": { "@daytona/sdk": ">=0.164.0 <1.0.0", "@fly/sprites": ">=0.2.4 <1.0.0", "@vercel/sandbox": ">=2.0.0 <6.0.0", "e2b": ">=2.62.0 <3.0.0", "modal": ">=0.11.0 <1.0.0" }, "optionalPeers": ["@daytona/sdk", "@fly/sprites", "@vercel/sandbox", "e2b", "modal"], "bin": { "sandcastle": "dist/main.js" } }, "sha512-mzRWULz1uOjJcVvVGxh2pBGEWOm+b4UKRBgI9g02mpSEHYRsuHQiZhRC3cYFD419BqsyGUUn9aH5tauf4zZW5w=="],
 
     "@asamuzakjp/css-color": ["@asamuzakjp/css-color@4.1.2", "", { "dependencies": { "@csstools/css-calc": "^3.0.0", "@csstools/css-color-parser": "^4.0.1", "@csstools/css-parser-algorithms": "^4.0.0", "@csstools/css-tokenizer": "^4.0.0", "lru-cache": "^11.2.5" } }, "sha512-NfBUvBaYgKIuq6E/RBLY1m0IohzNHAYyaJGuTK79Z23uNwmz2jl1mPsC5ZxCCxylinKhT1Amn5oNTlx1wN8cQg=="],
 
@@ -266,6 +266,8 @@
     "@rolldown/binding-win32-x64-msvc": ["@rolldown/binding-win32-x64-msvc@1.2.19", "", { "os": "win32", "cpu": "x64" }, "sha512-y/sqRRc6d7hECzOFc5n3LSeqctmIp9mMjY1Kq4s14uLPd/LZ4z7i1zrW6fMtp2mPeuQIC4e6ULMcwQzMomqQag=="],
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.1", "", {}, "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA=="],
+
+    "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
     "@stylistic/eslint-plugin": ["@stylistic/eslint-plugin@5.10.0", "", { "dependencies": { "@eslint-community/eslint-utils": "^4.9.1", "@typescript-eslint/types": "^8.56.0", "eslint-visitor-keys": "^4.2.1", "espree": "^10.4.0", "estraverse": "^5.3.0", "picomatch": "^4.0.3" }, "peerDependencies": { "eslint": "^9.0.0 || ^10.0.0" } }, "sha512-nPK52ZHvot8Ju/0A4ucSX1dcPV2/1clx0kLcH5wDmrE4naKso7TUC/voUyU1O9OTKTrR6MYip6LP0ogEMQ9jPQ=="],
 

@@ -34,7 +34,7 @@
     "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
-    "@ai-hero/sandcastle": "0.14.0",
+    "@ai-hero/sandcastle": "0.19.0",
     "@tanstack/eslint-config": "^0.3.2",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.0",
