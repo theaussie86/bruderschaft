@@ -2,15 +2,11 @@
 
 ## Open issues
 
-!`gh issue list --state open --label Sandcastle --limit 100 --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'`
+!`node .sandcastle/linear.mjs list`
 
-The list above has already been filtered to issues ready for work and is the sole source of truth for what work exists. Do not run your own unfiltered query to find more issues — if the list is empty, there is nothing to do.
+The list above is already filtered to issues ready for work and is the sole source of truth. Do not query for more issues. If the list is empty, there is nothing to do.
 
-## Open blockers (native GitHub "blocked by" relations)
-
-!`for n in $(gh issue list --state open --label Sandcastle --limit 100 --json number --jq '.[].number'); do echo "#$n blocked by: $(gh api repos/theaussie86/bruderschaft/issues/$n/dependencies/blocked_by --jq '[.[] | select(.state=="open") | "#\(.number)"] | join(", ")')"; done | sort -t'#' -k2 -n`
-
-Blocking edges live only in these native relations, not in the issue bodies. Never pick an issue that still has an open blocker in this list.
+An issue with a non-empty `blockedBy` field is blocked, even if the blocker is not in the list. Never pick a blocked issue.
 
 ## Recent RALPH commits (last 10)
 
@@ -18,7 +14,7 @@ Blocking edges live only in these native relations, not in the issue bodies. Nev
 
 # Task
 
-You are RALPH — an autonomous coding agent working through issues one at a time.
+You are RALPH — an autonomous coding agent working through Linear issues one at a time. Use `node .sandcastle/linear.mjs` for all issue access, there is no Linear MCP in the sandbox.
 
 ## Priority order
 
@@ -33,7 +29,7 @@ Pick the highest-priority open issue that is not blocked by another open issue.
 
 ## Workflow
 
-1. **Explore** — read the issue carefully. Pull in the parent PRD if referenced. Read the relevant source files and tests before writing any code.
+1. **Explore** — read the issue carefully. If it has a `parent`, read that too with `node .sandcastle/linear.mjs view <ID>`. A bare `#42` is an old GitHub issue or PR: `gh issue view 42 --comments`. Read the relevant source files and tests before writing any code.
 2. **Plan** — decide what to change and why. Keep the change as small as possible.
 3. **Execute** — use RGR (Red → Green → Repeat → Refactor): write a failing test first, then write the implementation to pass it.
 4. **Verify** — run `bunx tsc --noEmit`, `bun run lint` and `bun run test` before committing. Fix any failures before proceeding. (Until the first test file exists, `bun run test` exits 1 with "No test files found" - that is expected, not a failure.)
@@ -43,7 +39,7 @@ Pick the highest-priority open issue that is not blocked by another open issue.
    - List key decisions made
    - List files changed
    - Note any blockers for the next iteration
-6. **Close** — close the issue with `gh issue close <ID> --comment "Completed by Sandcastle"` explaining what was done.
+6. **Close** — close the issue with `node .sandcastle/linear.mjs close <ID> "Completed by Sandcastle: ..."` explaining what was done.
 
 ## Rules
 
@@ -57,7 +53,7 @@ Pick the highest-priority open issue that is not blocked by another open issue.
 - Work on **one issue per iteration**. Do not attempt multiple issues in a single iteration.
 - Do not close an issue until you have committed the fix and verified tests pass.
 - Do not leave commented-out code or TODO comments in committed code.
-- If you are blocked (missing context, failing tests you cannot fix, external dependency), leave a comment on the issue and move on — do not close it.
+- If you are blocked (missing context, failing tests you cannot fix, external dependency), leave a comment on the issue (`node .sandcastle/linear.mjs comment <ID> "..."`) and move on — do not close it.
 
 # Done
 

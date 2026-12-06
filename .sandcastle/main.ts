@@ -1,7 +1,8 @@
 import { run, claudeCode } from '@ai-hero/sandcastle'
 import { docker } from '@ai-hero/sandcastle/sandboxes/docker'
 
-// Simple loop: an agent that picks open issues one by one and closes them.
+// Simple loop: an agent that picks open Linear issues labelled `sandcastle`
+// one by one and closes them (see .sandcastle/linear.mjs).
 // Run this with: bun run sandcastle
 // Or add to package.json scripts: "sandcastle": "bun run sandcastle"
 
