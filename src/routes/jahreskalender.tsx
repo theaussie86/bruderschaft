@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react'
 import type { BlattEintrag, BlattMonat, BlattTag } from '@/lib/jahreskalender'
 import { fehlertext } from '@/lib/geburtstag'
 import { ladeJahr, legende } from '@/lib/jahreskalender'
-import { FARBWERT } from '@/lib/termine'
 
 // Der Jahreskalender zum Ausdrucken für den Kühlschrank, im Look der alten
 // Excel-Liste: zwölf Monate nebeneinander auf einem Blatt quer. Jedes Mitglied
@@ -153,7 +152,9 @@ function Blatt({ jahr, blatt }: { jahr: number; blatt: Array<BlattMonat> }) {
     <div className="jahresblatt">
       <header>
         <Logo />
-        <h1>Hahna-Kalender {jahr}</h1>
+        <h1>
+          Hahna-Kalender <span>{jahr}</span>
+        </h1>
         <Logo />
       </header>
       <table>
@@ -194,7 +195,7 @@ function Blatt({ jahr, blatt }: { jahr: number; blatt: Array<BlattMonat> }) {
       </table>
       <footer>
         {legende(blatt).map((l) => (
-          <span key={l.farbe} style={{ background: FARBWERT[l.farbe] }}>
+          <span key={l.farbe} className={`farbe-${l.farbe}`}>
             {l.text}
           </span>
         ))}
@@ -255,7 +256,10 @@ function TagZellen({
       <td className={`wt ${farbe ?? ''}`}>{wochentag}</td>
       <td className={`was ${farbe ?? ''}`}>
         {eintraege.map((e, i) => (
-          <div key={i} style={{ background: FARBWERT[e.farbe] }}>
+          <div
+            key={i}
+            className={`farbe-${e.farbe}${e.fortsetzung ? ' weiter' : ''}`}
+          >
             <span>{e.fortsetzung ? '\u00a0' : e.text}</span>
           </div>
         ))}
