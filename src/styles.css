@@ -1,5 +1,5 @@
 /* Schriften selbst gehostet, kein Google-CDN (DSGVO). */
-@import '@fontsource-variable/archivo';
+@import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource-variable/big-shoulders-display';
 @import 'tailwindcss' source('../');
 
@@ -189,22 +189,26 @@
   }
 }
 
-/* Jahreskalender zum Ausdrucken: bewusst im Look der alten Excel-Liste,
-   Arial, dünne schwarze Linien, kräftige Farben. Alle Maße laufen über
-   --mm: am Bildschirm ein Millimeter, im Druck ein 283stel der Papierbreite.
-   So füllt das Blatt A4 wie A3 quer. */
+/* Jahreskalender zum Ausdrucken: zwölf Monate nebeneinander wie die alte
+   Excel-Liste, aber in den Schriften der App, mit feinen Linien und ruhigen
+   Farben. Alle Maße laufen über --mm: am Bildschirm ein Millimeter, im Druck
+   ein 283stel der Papierbreite. So füllt das Blatt A4 wie A3 quer. */
 .jahresblatt {
   --mm: 1mm;
-  --blatt-samstag: #fcd5ac;
-  --blatt-frei: #f6a33f;
-  --blatt-wochenende: #fde6d2;
+  --blatt-tinte: #1d1a17;
+  --blatt-grau: #7d7366;
+  --blatt-linie: #ddd6cb;
+  --blatt-samstag: #f4f0e9;
+  --blatt-frei: #f8e7d6;
+  --blatt-rot: #b8371f;
   width: calc(283 * var(--mm));
   min-width: calc(283 * var(--mm));
   margin: 0 auto;
   padding: calc(3 * var(--mm));
   background: #fff;
-  color: #000;
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--blatt-tinte);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
@@ -218,9 +222,14 @@
   height: calc(13.5 * var(--mm));
 }
 .jahresblatt h1 {
-  font-size: calc(10 * var(--mm));
-  font-weight: 700;
-  letter-spacing: calc(-0.2 * var(--mm));
+  font-family: var(--font-display);
+  font-size: calc(11 * var(--mm));
+  font-weight: 800;
+  letter-spacing: calc(0.3 * var(--mm));
+  text-transform: uppercase;
+}
+.jahresblatt h1 span {
+  color: var(--blatt-rot);
 }
 .jahresblatt table {
   width: 100%;
@@ -233,25 +242,39 @@
   width: calc(4.2 * var(--mm));
 }
 .jahresblatt col.wt {
-  width: calc(4.6 * var(--mm));
+  width: calc(4.4 * var(--mm));
+}
+/* Weiße Fugen zwischen den Monaten statt schwarzer Kästen. */
+.jahresblatt th,
+.jahresblatt td.nr {
+  border-left: calc(1.2 * var(--mm)) solid #fff;
 }
 .jahresblatt th {
-  border: calc(0.2 * var(--mm)) solid #000;
-  font-size: calc(3.2 * var(--mm));
+  background: var(--blatt-tinte);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: calc(3.6 * var(--mm));
   font-weight: 700;
-  text-align: left;
-  padding: calc(0.5 * var(--mm)) var(--mm);
+  letter-spacing: calc(0.25 * var(--mm));
+  text-transform: uppercase;
+  text-align: center;
+  padding: calc(0.9 * var(--mm)) var(--mm) calc(0.7 * var(--mm));
 }
 .jahresblatt td {
-  border: calc(0.14 * var(--mm)) solid #000;
+  border-bottom: calc(0.15 * var(--mm)) solid var(--blatt-linie);
   height: calc(5.1 * var(--mm));
   padding: 0;
   vertical-align: middle;
 }
-.jahresblatt td.nr,
-.jahresblatt td.wt {
-  text-align: center;
+.jahresblatt td.nr {
+  text-align: right;
+  padding-right: calc(0.6 * var(--mm));
   font-weight: 700;
+}
+.jahresblatt td.wt {
+  color: var(--blatt-grau);
+  font-size: calc(1.9 * var(--mm));
+  font-weight: 500;
 }
 .jahresblatt td.samstag {
   background: var(--blatt-samstag);
@@ -259,48 +282,93 @@
 .jahresblatt td.frei {
   background: var(--blatt-frei);
 }
-.jahresblatt td.was.samstag,
-.jahresblatt td.was.frei {
-  background: var(--blatt-wochenende);
+.jahresblatt td.nr.frei,
+.jahresblatt td.wt.frei {
+  color: var(--blatt-rot);
 }
-/* Lange Titel brechen auf zwei Zeilen um, mehr passt nicht in die Zelle.
-   Mehrere Einträge am Tag teilen sich die Höhe. */
+/* Lange Titel brechen auf zwei Zeilen um und laufen schmaler, mehr passt
+   nicht in die Zelle. Mehrere Einträge am Tag teilen sich die Höhe. */
+.jahresblatt td.was {
+  padding: calc(0.3 * var(--mm)) calc(0.4 * var(--mm));
+}
 .jahresblatt td.was > div {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(2.35 * var(--mm));
-  padding: 0 calc(0.5 * var(--mm));
+  min-height: calc(2.1 * var(--mm));
+  padding: 0 calc(0.6 * var(--mm));
+  border-radius: calc(0.7 * var(--mm));
   text-align: center;
-  font-weight: 700;
+  font-size: calc(2 * var(--mm));
+  font-weight: 650;
+  font-stretch: 78%;
+}
+.jahresblatt td.was > div + div {
+  margin-top: calc(0.25 * var(--mm));
 }
 .jahresblatt td.was > div:only-child {
-  height: calc(5.1 * var(--mm));
+  height: calc(4.5 * var(--mm));
 }
 .jahresblatt td.was > div > span {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  hyphens: auto;
   overflow-wrap: anywhere;
+}
+/* Teilen sich mehrere Einträge einen Tag, bekommt jeder nur eine Zeile,
+   sonst wächst die Zeile und das Blatt passt nicht mehr auf eine Seite. */
+.jahresblatt td.was > div:not(:only-child) > span {
+  -webkit-line-clamp: 1;
+}
+/* Mehrtägige Termine laufen als durchgehender Balken: die Folgetage reichen
+   über Zellabstand und Linie bis an den Vortag. */
+.jahresblatt td.was > div.weiter:first-child {
+  position: relative;
+  margin-top: calc(-0.75 * var(--mm));
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.jahresblatt td.was > div.weiter:only-child {
+  height: calc(5.25 * var(--mm));
+}
+.jahresblatt .farbe-grau {
+  background: #e3ded6;
+}
+.jahresblatt .farbe-gelb {
+  background: #ffdf4d;
+}
+.jahresblatt .farbe-blau {
+  background: #9fc3e8;
+}
+.jahresblatt .farbe-gruen {
+  background: #b9dd8f;
+}
+.jahresblatt .farbe-lila {
+  background: #cbbfe8;
+}
+.jahresblatt .farbe-rot {
+  background: var(--blatt-rot);
+  color: #fff;
 }
 .jahresblatt footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-around;
+  justify-content: center;
   gap: calc(2 * var(--mm));
-  margin-top: calc(2 * var(--mm));
-  font-size: calc(3.2 * var(--mm));
-  font-weight: 700;
+  margin-top: calc(2.5 * var(--mm));
+  font-size: calc(2.8 * var(--mm));
+  font-weight: 600;
 }
 .jahresblatt footer span {
-  border: calc(0.2 * var(--mm)) solid #000;
-  padding: calc(0.8 * var(--mm)) calc(10 * var(--mm));
+  border-radius: calc(0.8 * var(--mm));
+  padding: calc(1 * var(--mm)) calc(4 * var(--mm));
 }
 
 @media print {
   @page {
-    size: landscape;
+    size: A3 landscape;
     margin: 6mm 7mm;
   }
   html,
@@ -318,6 +386,11 @@
   .jahresblatt-rahmen {
     padding: 0;
     overflow: visible;
+  }
+  /* Die Legende kostet eine Zeile und schiebt das Blatt auf eine zweite
+     Seite. Die Farben erklären sich am Kühlschrank von selbst. */
+  .jahresblatt footer {
+    display: none;
   }
   .jahresblatt {
     --mm: calc(100vw / 283);
