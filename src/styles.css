@@ -284,6 +284,11 @@
   overflow: hidden;
   overflow-wrap: anywhere;
 }
+/* Teilen sich mehrere Einträge einen Tag, bekommt jeder nur eine Zeile,
+   sonst wächst die Zeile und das Blatt passt nicht mehr auf eine Seite. */
+.jahresblatt td.was > div:not(:only-child) > span {
+  -webkit-line-clamp: 1;
+}
 .jahresblatt footer {
   display: flex;
   flex-wrap: wrap;
@@ -300,7 +305,7 @@
 
 @media print {
   @page {
-    size: landscape;
+    size: A3 landscape;
     margin: 6mm 7mm;
   }
   html,
@@ -318,6 +323,11 @@
   .jahresblatt-rahmen {
     padding: 0;
     overflow: visible;
+  }
+  /* Die Legende kostet eine Zeile und schiebt das Blatt auf eine zweite
+     Seite. Die Farben erklären sich am Kühlschrank von selbst. */
+  .jahresblatt footer {
+    display: none;
   }
   .jahresblatt {
     --mm: calc(100vw / 283);

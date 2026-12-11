@@ -39,6 +39,16 @@ function Jahreskalender() {
     blatt: Array<BlattMonat>
   } | null>(null)
   const [fehler, setFehler] = useState<string | null>(null)
+  // iOS druckt nicht aus einer Web-App, die vom Home-Bildschirm startet:
+  // window.print() tut dort einfach nichts. Statt eines toten Knopfs gibt es
+  // dann den Weg über Safari.
+  const [homeApp, setHomeApp] = useState(false)
+  const [safariHinweis, setSafariHinweis] = useState(false)
+  useEffect(() => {
+    setHomeApp(
+      (navigator as Navigator & { standalone?: boolean }).standalone === true,
+    )
+  }, [])
 
   useEffect(() => {
     let aktuell = true
@@ -102,16 +112,26 @@ function Jahreskalender() {
             type="button"
             className="bg-brass text-coal flex min-h-10 items-center gap-1.5 rounded-xl px-4 text-[14px] font-semibold disabled:opacity-50"
             disabled={!blatt}
-            onClick={() => window.print()}
+            onClick={() => {
+              if (homeApp) setSafariHinweis(true)
+              else window.print()
+            }}
           >
             <Printer className="size-4" /> Drucken
           </button>
         </div>
         <p className="text-ash w-full text-[13px]">
-          Quer drucken, A4 oder A3, oder im Druckdialog „Als PDF speichern“.
-          Damit die Farben mitkommen, „Hintergrundgrafiken“ einschalten.
-          Abgesagte Termine stehen nicht drauf.
+          Gedacht für A3 quer, oder im Druckdialog „Als PDF speichern“. Damit
+          die Farben mitkommen, „Hintergrundgrafiken“ einschalten. Abgesagte
+          Termine stehen nicht drauf.
         </p>
+        {safariHinweis && (
+          <p role="alert" className="text-bone w-full text-[14px]">
+            Aus der App auf dem Home-Bildschirm kann das iPhone nicht drucken.
+            Öffne {window.location.host}/jahreskalender in Safari, melde dich
+            dort an und tippe dann auf Drucken.
+          </p>
+        )}
       </div>
       {fehler ? (
         <p role="alert" className="text-rust-hi mx-auto max-w-6xl px-4 text-sm">
